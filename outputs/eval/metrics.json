@@ -1,0 +1,22 @@
+{
+  "water_quantity_optimal_l": {
+    "MAE": 0.0889,
+    "RMSE": 0.1587,
+    "R2": 0.7769
+  },
+  "hours_until_irrigation": {
+    "MAE": 0.1433,
+    "RMSE": 0.2257,
+    "R2": 0.7729
+  },
+  "irrigation_duration_min": {
+    "MAE": 0.0966,
+    "RMSE": 0.1721,
+    "R2": 0.7378
+  },
+  "future_water_consumption_l": {
+    "MAE": 0.1268,
+    "RMSE": 0.2464,
+    "R2": -36.9362
+  }
+}

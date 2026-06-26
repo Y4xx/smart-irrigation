@@ -1,0 +1,28 @@
+{
+  "n_segments": 3,
+  "ts_start": "2023-11-27",
+  "ts_end": "2024-03-30",
+  "window_size": 24,
+  "horizon": 1,
+  "sensor_cols": [
+    "temperature_c",
+    "air_humidity_pct",
+    "water_level_pct",
+    "water_flow_lpm"
+  ],
+  "weather_cols": [
+    "rainfall_mm",
+    "light_proxy",
+    "soil_moisture_approx",
+    "soil_ph_approx"
+  ],
+  "label_cols": [
+    "water_quantity_optimal_l",
+    "hours_until_irrigation",
+    "irrigation_duration_min",
+    "future_water_consumption_l"
+  ],
+  "train_n": 19849,
+  "val_n": 4253,
+  "test_n": 4254
+}

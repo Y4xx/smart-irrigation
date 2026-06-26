@@ -1,0 +1,49 @@
+══════════════════════════════════════════════════════════════════════
+RAPPORT D'ÉVALUATION — Modèle LSTM Hybride Irrigation
+══════════════════════════════════════════════════════════════════════
+
+── Métriques globales (espace normalisé [0–1]) ──
+Sortie                                  MAE    RMSE      R²
+--------------------------------------------------------
+water_quantity_optimal_l             0.0889  0.1587  0.7769
+hours_until_irrigation               0.1433  0.2257  0.7729
+irrigation_duration_min              0.0966  0.1721  0.7378
+future_water_consumption_l           0.1268  0.2464 -36.9362
+
+── Métriques en unités réelles (après dénormalisation scaler) ──
+Sortie                               Unité      MAE     RMSE      R²
+------------------------------------------------------------------
+water_quantity_optimal_l                 L range=[0.0, 169.2]
+hours_until_irrigation                   h range=[0.0, 48.0]
+irrigation_duration_min                min range=[0.0, 21.1]
+future_water_consumption_l               L range=[0.0, 486.9]
+
+── Impact du biais synthétique (water_flow_lpm) ──
+Hypothèse : MAE plus élevé quand pompe ON (flux simulé actif, signal non-causal)
+
+  Fenêtres pompe ON  (flux synthétique actif) n=1,593
+    water_quantity_optimal_l            MAE=0.1926  R²=-0.0824
+    hours_until_irrigation              MAE=0.0045  R²=-2619.7612
+    irrigation_duration_min             MAE=0.2126  R²=-0.2753
+    future_water_consumption_l          MAE=0.3348  R²=-41.9092
+
+  Fenêtres pompe OFF (flux=0, biais trivial)   n=2,661
+    water_quantity_optimal_l            MAE=0.0269  R²=0.3764
+    hours_until_irrigation              MAE=0.2264  R²=-0.2409
+    irrigation_duration_min             MAE=0.0272  R²=0.3065
+    future_water_consumption_l          MAE=0.0024  R²=-0.1646
+
+── Interprétation ──
+  water_quantity_optimal_l: MAE pompe ON PLUS élevé de 0.1657 vs pompe OFF (⚠️ confirme le biais)
+  hours_until_irrigation: MAE pompe ON plus bas de 0.2219 vs pompe OFF (✅ pas de biais détecté)
+  irrigation_duration_min: MAE pompe ON PLUS élevé de 0.1854 vs pompe OFF (⚠️ confirme le biais)
+  future_water_consumption_l: MAE pompe ON PLUS élevé de 0.3324 vs pompe OFF (⚠️ confirme le biais)
+
+── Recommandation ──
+Ce modèle est un PROTOTYPE entraîné sur données partiellement synthétiques.
+Pour production :
+  1. Déployer un capteur de débit réel (YF-S201 ~5€) et ré-entraîner
+  2. Collecter ≥ 4 semaines de données capteur sol réelles
+  3. Valider sur un cycle complet irrigation/pluie avant déploiement
+
+══════════════════════════════════════════════════════════════════════
