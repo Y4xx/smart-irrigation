@@ -5,6 +5,20 @@ entraîné sur un dataset fusionné partiellement synthétique/statique.
 
 ---
 
+## Aperçu de l'application mobile
+
+| Tableau de bord | Saisie capteurs | Résultat de prédiction |
+|:-:|:-:|:-:|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Formulaire](docs/screenshots/prediction-form.png) | ![Résultat](docs/screenshots/prediction-result.png) |
+| Statistiques globales, dernière prédiction et graphique des 20 dernières irrigations | Saisie manuelle des capteurs IoT (température, humidité, niveau réservoir), état de la pompe et localisation GPS pour la météo | Recommandation d'irrigation en temps réel : quantité optimale, délai, durée et consommation prévue |
+
+| Historique | Détail historique |
+|:-:|:-:|
+| ![Historique](docs/screenshots/history-list.png) | ![Détail](docs/screenshots/history-detail.png) |
+| Liste de toutes les prédictions enregistrées avec code couleur d'urgence (rouge = urgent < 30 min, orange = bientôt < 4 h, vert = OK) | Détail complet d'une prédiction passée avec les paramètres capteurs et météo utilisés |
+
+---
+
 ## Architecture du modèle
 
 ```
@@ -83,8 +97,8 @@ python3 predict.py \
   --humidity 45.0 \
   --water-level 60.0 \
   --pump-on 1 \
-  --lat 34.0209 \  
-  --lon -6.8416
+  --lat 33.9716 \
+  --lon -6.8498
 ```
 
 ---
